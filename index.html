@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nestlé interaktiv</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, sachlich, Hochschul-Analyse mit Neugier – man soll klicken wollen
+   IDEA: eine Kaffeetasse als Fenster in den Konzern: Kakao, Kaffee und Milch als Farbschichten
+   PICTURE: illustrierte Tasse mit Milchwelle und Dampf im Hero; danach jede Sektion ein bedienbares Element
+   COLOUR and TYPE: Kakao #3a2a20 dominant in Bändern, Milchweiß als Grund, Karamell #b8864b als Akzent; Fraunces + Inter
+   LAYOUT: volle Bänder im Wechsel hell/dunkel, Inhalt max. 1240px, auf dem Handy einspaltig */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fffdf8,#1c1511);--ink:light-dark(#2b211b,#f2e9dd);--muted:light-dark(#76665a,#bfae9c);
+  --line:light-dark(#e7ddd0,#3a2e26);--card:light-dark(#ffffff,#261d17);--soft:light-dark(#f5eee4,#2a211b);
+  --cocoa:#3a2a20;--coffee:#6b4a35;--caramel:#b8864b;--gold:#d2ad62;--milk:#fffdf8;--pos:#4f7d3a;--neg:#b4472f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:10px}
+h3{font-size:22px}
+p{margin:0 0 12px}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--caramel);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.dark{background:var(--cocoa);color:#f4ebdf}.dark .muted{color:#d4c0a6}
+.soft{background:var(--soft)}
+.muted{color:var(--muted)}
+.lead{font-size:18px;max-width:68ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.dark .card{background:#4a372b;border-color:#5b4436}
+.r{font-size:.72em;vertical-align:super;text-decoration:none;color:var(--caramel);font-weight:700;margin-left:1px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:30px;font-size:14px;font-weight:600;background:var(--soft);color:var(--muted)}
+
+/* Navigation */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav .brand{font-family:Fraunces,serif;font-weight:800;font-size:20px;margin-right:12px;flex:none;text-decoration:none}
+nav a.l{flex:none;text-decoration:none;padding:8px 12px;border-radius:30px;font-size:14.5px;color:var(--muted);min-height:40px;display:flex;align-items:center}
+nav a.l.on{background:var(--cocoa);color:#fff}
+
+/* Hero */
+.hero{background:var(--cocoa);color:#f7eee2;padding:clamp(40px,6vw,80px) max(5vw,16px) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(52px,8vw,104px);font-weight:800}
+.hero .sub{font-size:20px;color:#e3d1b8;max-width:34ch;margin:16px 0 26px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:48px}
+.stat{border-top:2px solid var(--gold);padding-top:10px}
+.stat b{display:block;font-family:Fraunces,serif;font-size:clamp(28px,3.4vw,40px);color:#fff}
+.stat span{font-size:14px;color:#d4c0a6}
+.cup{width:100%;max-width:560px;justify-self:center;display:block}
+.steam path{animation:rise 4s ease-in-out infinite;opacity:.0}
+.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes rise{0%{transform:translateY(20px);opacity:0}40%{opacity:.7}100%{transform:translateY(-30px);opacity:0}}
+
+/* Gründung Stepper */
+.stepper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:8px}
+.steps button{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-height:52px;color:var(--ink)}
+.steps button b{font-family:Fraunces,serif;color:var(--caramel);font-size:18px;min-width:70px;flex:none}
+.steps button.on{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}
+.steps button.on b{color:var(--gold)}
+.stepview{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;min-height:280px}
+.stepview .yr{font-family:Fraunces,serif;font-size:58px;color:var(--caramel);line-height:1}
+.stepview h3{margin:8px 0 12px;font-size:28px}
+.stepnav{display:flex;gap:10px;margin-top:18px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:10px 18px;min-height:44px;font-weight:600}
+.btn.pri{background:var(--caramel);border-color:var(--caramel);color:#fff}
+
+/* Zeitstrahl */
+.tl-years{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.tl-years button{scroll-snap-align:start;flex:none;border:2px solid #5b4436;background:transparent;color:#f4ebdf;border-radius:30px;padding:8px 16px;min-height:44px;font-weight:700}
+.tl-years button.crit{border-color:#c9614a}
+.tl-years button.on{background:var(--gold);border-color:var(--gold);color:var(--cocoa)}
+.tl-panel{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:30px;margin-top:14px;align-items:start}
+.tl-panel .big{font-family:Fraunces,serif;font-size:clamp(56px,7vw,90px);color:var(--gold);line-height:.95}
+.tl-panel .why{border-left:3px solid var(--gold);padding-left:14px;margin-top:14px}
+.tl-panel .crit-tag{display:inline-block;background:#c9614a;color:#fff;border-radius:20px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:8px}
+.tl-bar{height:6px;background:#5b4436;border-radius:3px;margin-top:26px;position:relative}
+.tl-bar i{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--gold);transition:left .35s}
+
+/* Marketing-Mix */
+.mm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
+.wheel{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.wheel .pb{position:absolute;width:44%;height:44%;border:0;border-radius:50%;background:var(--soft);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:17px;transition:transform .2s,background .2s}
+.wheel .pb small{font-weight:400;color:var(--muted);font-size:13px}
+.wheel .pb:hover{transform:scale(1.04)}
+.wheel .pb.on{background:var(--caramel);color:#fff}.wheel .pb.on small{color:#fff}
+.wheel .pb:nth-of-type(1){padding:0 12% 12% 0}.wheel .pb:nth-of-type(2){padding:0 0 12% 12%}.wheel .pb:nth-of-type(3){padding:12% 12% 0 0}.wheel .pb:nth-of-type(4){padding:12% 0 0 12%}
+.wheel .pb:nth-of-type(1){left:3%;top:3%}.wheel .pb:nth-of-type(2){right:3%;top:3%}.wheel .pb:nth-of-type(3){left:3%;bottom:3%}.wheel .pb:nth-of-type(4){right:3%;bottom:3%}
+.wheel .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;background:var(--cocoa);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 10px var(--bg);font-family:Fraunces,serif;font-size:18px;line-height:1.15;pointer-events:none}
+.mmpanel h3{font-size:30px;margin-bottom:10px}
+.mmpanel ul{padding-left:20px;margin:0}
+.mmpanel li{margin-bottom:8px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.cats button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:8px 14px;min-height:44px;font-size:14.5px}
+.cats button.on{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}
+.pvrow{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:12px;align-items:center;margin:10px 0}
+.pvtrack{position:relative;height:38px;background:var(--soft);border-radius:8px}
+.pvtrack .z{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.pvtrack .seg{position:absolute;top:5px;bottom:5px;border-radius:4px;transition:left .4s,width .4s}
+.pvv{font-family:Fraunces,serif;font-size:22px;text-align:right;white-space:nowrap}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+
+/* Porter */
+.porter{display:grid;grid-template-columns:90px repeat(2,minmax(0,1fr));gap:10px}
+.porter .ax{display:flex;align-items:center;justify-content:center;font-size:13.5px;color:var(--muted);font-weight:700;text-align:center}
+.porter button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:16px;min-height:110px;text-align:left}
+.porter button b{display:block;font-family:Fraunces,serif;font-size:19px;margin-bottom:4px;hyphens:auto;overflow-wrap:anywhere}
+.porter button.yes{border-color:var(--caramel)}
+.porter button.on{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}
+.verdict-tag{font-size:12.5px;font-weight:700;border-radius:20px;padding:2px 10px;display:inline-block}
+.verdict-tag.y{background:var(--caramel);color:#fff}.verdict-tag.n{background:var(--soft);color:var(--muted)}
+
+/* Organisation */
+.bars .row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 92px;gap:12px;align-items:center;margin:8px 0;width:100%;background:none;border:0;color:inherit;text-align:left;padding:4px;border-radius:8px;min-height:44px}
+.bars .row:hover,.bars .row.on{background:var(--soft)}
+.bars .tr{height:22px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bars .tr i{display:block;height:100%;border-radius:6px}
+.bars .v{text-align:right;white-space:nowrap;font-weight:700}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.people .card b{display:block;font-family:Fraunces,serif;font-size:19px}
+
+/* Finanzen */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:8px 16px;min-height:44px}
+.tabs button.on{background:var(--caramel);border-color:var(--caramel);color:#fff}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:var(--cocoa);color:#fff;padding:6px 10px;border-radius:8px;font-size:14px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .15s}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font-family:Fraunces,serif;font-size:clamp(24px,2.6vw,32px)}
+.kpi span{font-size:14px;color:var(--muted)}
+.kpi em{display:inline-block;font-style:normal;font-size:13px;font-weight:700;border-radius:20px;padding:1px 9px;margin-top:6px}
+.up{background:#e2eed9;color:var(--pos)}.down{background:#f6dfd8;color:var(--neg)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.calc label{font-weight:600;display:block;margin-bottom:6px}
+.calc input[type=range]{width:100%;accent-color:var(--caramel);min-height:44px}
+.calc output{font-family:Fraunces,serif;font-size:clamp(34px,4vw,48px);color:var(--gold);display:block;line-height:1.1}
+
+/* Urteil */
+.scale-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+.arg{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:8px;cursor:pointer;min-height:44px}
+.arg input{width:22px;height:22px;flex:none;margin-top:2px}
+.arg.pro input{accent-color:var(--pos)}.arg.con input{accent-color:var(--neg)}
+.arg small{display:block;color:var(--muted)}
+.beam{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-origin:200px 70px}
+.verdict-out{font-family:Fraunces,serif;font-size:26px;text-align:center;margin-top:6px}
+
+
+.lq-lbl{font-size:14px;color:var(--gold);font-weight:700;margin:16px 0 4px}
+.lq{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.4vw,30px);line-height:1.25;color:#fff;max-width:28ch;margin-bottom:26px}
+.presbtn{flex:none;margin-left:auto;border:0;background:var(--caramel);color:#fff;border-radius:30px;padding:8px 16px;min-height:40px;font-weight:700;font-size:14.5px}
+.orgchart{margin-top:12px}
+.ob{border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;text-align:center;font-weight:600;background:var(--card)}
+.ob.top{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}
+.ob.z{border-color:var(--coffee)}.ob.g{border-color:var(--caramel)}
+.oline{width:2px;height:16px;background:var(--line);margin:0 auto}
+.ocols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ocols>div>span{display:block;text-align:center;font-size:13.5px;margin-top:4px}
+.mmpanel li b{color:var(--caramel)}
+#tbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:8px max(3vw,12px);background:#3a2a20;color:#f4ebdf;font-size:14px;box-shadow:0 -4px 16px rgba(0,0,0,.2)}
+#tbar .clock{font:700 22px/1 ui-monospace,Menlo,Consolas,monospace;min-width:72px}
+#tbar .plan{color:#d4c0a6;min-width:110px}
+#tbar button{border:1px solid #6b5242;background:#4a372b;color:#fff;border-radius:22px;padding:6px 14px;min-height:40px;font-weight:600}
+#tbar .sp{flex:1}
+#tbar .pos{color:#d4c0a6;align-items:center}
+#tbar.warn .clock{color:#e8c25a}#tbar.alert .clock{color:#f0954a}#tbar.over .clock{color:#ff7b63}
+#tbar .prog{position:absolute;left:0;top:0;height:3px;background:var(--gold);transition:width .3s}
+.pres-only{display:none!important}
+body.present .pres-only{display:inline-flex!important}
+body.present nav{display:none}
+body.present #main>*{display:none}
+body.present #main>.cur{display:block;min-height:calc(100vh - 60px)}
+body{padding-bottom:64px}
+/* Quellen */
+ol.src{padding-left:28px;columns:2;column-gap:40px;font-size:14.5px}
+ol.src li{break-inside:avoid;margin-bottom:10px;overflow-wrap:anywhere;padding:2px 6px;border-radius:6px}
+ol.src li:target{background:color-mix(in srgb,var(--gold) 35%,transparent)}
+footer{padding:26px max(5vw,16px);font-size:14px;background:var(--cocoa);color:#d4c0a6}
+
+@media (max-width:900px){
+  .hero .wrap,.stepper,.mm,.grid2,.scale-wrap,.calc{grid-template-columns:minmax(0,1fr)}
+  .grid3,.kpis,.people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  ol.src{columns:1}
+  .scale-wrap .card{position:static!important}
+}
+@media (max-width:600px){
+  .grid3,.kpis,.people{grid-template-columns:minmax(0,1fr)}
+  .tl-panel{grid-template-columns:minmax(0,1fr)}
+  .porter{grid-template-columns:44px repeat(2,minmax(0,1fr))}.porter .ax{font-size:11.5px}.porter button{padding:12px 10px}.porter button b{font-size:16px}
+  .bars .row{grid-template-columns:minmax(0,1fr) 80px}.bars .tr{grid-column:1/-1;order:3}
+  .pvrow{grid-template-columns:70px minmax(0,1fr) 62px}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Abschnitte"><div class="in">
+  <a class="brand" href="#top">Nestlé</a>
+  <a class="l" href="#gruendung">Gründung</a><a class="l" href="#geschichte">Geschichte</a>
+  <a class="l" href="#marketing">Marketing-Mix</a><a class="l" href="#strategie">Strategie</a>
+  <a class="l" href="#organisation">Organisation</a><a class="l" href="#finanzen">Finanzen</a>
+  <a class="l" href="#urteil">Urteil</a><a class="l" href="#quellen">Quellen</a>
+  <button class="presbtn" id="presStart" title="Präsentationsmodus (Taste P)">▶ Präsentieren</button>
+</div></nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="chip" style="background:#4a372b;color:#e3d1b8">Unternehmensanalyse · Gruppenarbeit TH Köln</p>
+      <h1>Nestlé S.A.</h1>
+      <p class="lq-lbl">Unsere Leitfrage</p>
+      <p class="lq">Wie behauptet Nestlé seine Marktposition als größter Lebensmittelkonzern der Welt<a class="r" data-s="hls"></a> – und ist sie zukunftsfähig?</p>
+      <div class="stats">
+        <div class="stat"><b>89,5 Mrd.</b><span>CHF Umsatz 2025<a class="r" data-s="nestle2026b"></a></span></div>
+        <div class="stat"><b>185</b><span>Länder<a class="r" data-s="nestle2026a"></a></span></div>
+        <div class="stat"><b>271.000</b><span>Mitarbeitende Ende 2025<a class="r" data-s="nestle2026a"></a></span></div>
+        <div class="stat"><b>seit 1866</b><span>Wurzeln in Vevey und Cham<a class="r" data-s="hls"></a></span></div>
+      </div>
+    </div>
+    <svg class="cup" viewBox="0 0 520 470" role="img" aria-label="Illustration: Kaffeetasse mit Milchwelle">
+      <defs>
+        <linearGradient id="cupg" x1="0" x2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset=".7" stop-color="#f1e6d6"/><stop offset="1" stop-color="#d9c7ae"/></linearGradient>
+        <linearGradient id="cof" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a5c3c"/><stop offset="1" stop-color="#4a3022"/></linearGradient>
+      </defs>
+      <g class="steam" fill="none" stroke="#e3d1b8" stroke-width="7" stroke-linecap="round">
+        <path d="M190 120 C170 90 215 70 195 35"/><path d="M255 115 C235 85 280 65 260 30"/><path d="M320 120 C300 90 345 70 325 35"/>
+      </g>
+      <ellipse cx="260" cy="440" rx="230" ry="30" fill="#2a1f18"/>
+      <ellipse cx="260" cy="425" rx="220" ry="34" fill="#6b4a35"/>
+      <ellipse cx="260" cy="418" rx="200" ry="26" fill="#b8864b"/>
+      <path d="M95 160 L425 160 L400 360 Q395 410 330 412 L190 412 Q125 410 120 360 Z" fill="url(#cupg)"/>
+      <path d="M425 195 C500 195 505 300 410 315" fill="none" stroke="#efe3d1" stroke-width="22" stroke-linecap="round"/>
+      <ellipse cx="260" cy="160" rx="165" ry="30" fill="#efe3d1"/>
+      <ellipse cx="260" cy="164" rx="148" ry="22" fill="url(#cof)"/>
+      <path d="M150 166 C200 150 230 184 270 164 C305 148 340 176 370 162" fill="none" stroke="#f3e6d2" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+      <path d="M120 300 C190 270 240 330 320 300 C360 285 390 290 408 296 L400 360 Q395 410 330 412 L190 412 Q125 410 120 360 Z" fill="#d2ad62" opacity=".35"/>
+      <text x="260" y="270" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="800" fill="#6b4a35">1866</text>
+      <text x="260" y="300" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="#76665a" letter-spacing="2">MILCH · KAFFEE · KAKAO</text>
+    </svg>
+  </div>
+</header>
+
+<!-- GRÜNDUNG -->
+<section class="band" id="gruendung"><div class="wrap">
+  <h2>Gründung: ein Apothekergehilfe und zwei Brüder aus den USA</h2>
+  <p class="lead muted">Nestlé hat zwei Wurzeln: das Kindermehl von Henri Nestlé in Vevey und die Kondensmilch der Anglo-Swiss Condensed Milk Company in Cham. Klicken Sie sich durch die Stationen.</p>
+  <div class="stepper" style="margin-top:22px">
+    <div class="steps" id="steps"></div>
+    <div class="stepview" aria-live="polite">
+      <div class="yr" id="stYr"></div><h3 id="stT"></h3><p id="stD"></p>
+      <div class="stepnav"><button class="btn" id="stPrev">← Zurück</button><button class="btn pri" id="stNext">Weiter →</button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- GESCHICHTE -->
+<section class="band dark" id="geschichte"><div class="wrap">
+  <h2>Geschichte: die Wendepunkte zum heutigen Geschäftsmodell</h2>
+  <p class="lead muted">Wählen Sie ein Jahr. Rot umrandete Jahre markieren Kritik am Konzern. Pfeiltasten funktionieren auch.</p>
+  <div class="tl-years" id="tlYears" role="tablist" aria-label="Jahre"></div>
+  <div class="tl-bar"><i id="tlDot"></i></div>
+  <div class="tl-panel" aria-live="polite">
+    <div class="big" id="tlBig"></div>
+    <div><span class="crit-tag" id="tlCrit" hidden>Kritik</span><h3 id="tlT" style="font-size:28px;margin-bottom:10px"></h3><p id="tlD"></p><p class="why" id="tlW"></p></div>
+  </div>
+</div></section>
+
+<!-- MARKETING -->
+<section class="band" id="marketing"><div class="wrap">
+  <h2>Marketing-Mix am Beispiel Nescafé Gold</h2>
+  <p class="lead muted">Vier Instrumente um ein Produkt: Klicken Sie auf ein P.</p>
+  <div class="mm" style="margin-top:20px">
+    <div class="wheel" id="wheel">
+      <button class="pb" data-p="0">Produkt<small>Product</small></button>
+      <button class="pb" data-p="1">Konditionen<small>Price</small></button>
+      <button class="pb" data-p="2">Distribution<small>Place</small></button>
+      <button class="pb" data-p="3">Kommunikation<small>Promotion</small></button>
+      <div class="hub">Nescafé<br>Gold</div>
+    </div>
+    <div class="mmpanel card" aria-live="polite"><h3 id="mmT"></h3><ul id="mmL"></ul></div>
+  </div>
+
+</div></section>
+
+<section class="band" id="marketing-preis"><div class="wrap">
+  <h2>Konditionen in Zahlen: Wachstum über den Preis</h2>
+  <div class="card" style="margin-top:18px">
+    <h3>Wachstum 2025: Menge oder Preis?</h3>
+    <p class="muted" style="margin-top:6px">Organisches Wachstum = reales internes Wachstum (Menge, RIG) + Preis. Wählen Sie Kategorien zum Vergleich.<a class="r" data-s="finanzen2026"></a></p>
+    <div class="cats" id="cats"></div>
+    <div class="legend"><span><i style="background:var(--coffee)"></i>Menge (RIG)</span><span><i style="background:var(--caramel)"></i>Preis</span><span>senkrechter Strich = 0 %</span></div>
+    <div id="pv"></div>
+    <p class="muted" id="pvNote" style="margin-top:8px"></p>
+  </div>
+</div></section>
+
+<!-- STRATEGIE -->
+<section class="band soft" id="strategie"><div class="wrap">
+  <h2>Strategie: Nestlé ist ein Differenzierer</h2>
+  <p class="lead muted">Porters Wettbewerbsstrategien<a class="r" data-s="porter1980"></a><a class="r" data-s="porter1985"></a>: Gewinnt ein Unternehmen über Kosten oder Einzigartigkeit – im ganzen Markt oder in einer Nische? Wählen Sie ein Feld.</p>
+  <div class="grid2" style="margin-top:20px;align-items:start">
+    <div class="porter" id="porter">
+      <div></div><div class="ax">Vorteil: Kosten</div><div class="ax">Vorteil: Einzigartigkeit</div>
+      <div class="ax">Breiter Markt</div><button data-c="0"></button><button data-c="1"></button>
+      <div class="ax">Nische</div><button data-c="2"></button><button data-c="3"></button>
+    </div>
+    <div class="card" aria-live="polite"><span class="verdict-tag" id="poTag"></span><h3 id="poT" style="font-size:28px;margin:10px 0"></h3><p id="poD"></p></div>
+  </div>
+</div></section>
+
+<!-- ORGANISATION -->
+<section class="band" id="organisation"><div class="wrap">
+  <h2>Organisation: Matrix aus Regionen und globalen Geschäften</h2>
+  <p class="lead muted">Hauptsitz in Vevey. Nestlé kombiniert drei geografische Zonen mit global geführten Geschäften.<a class="r" data-s="nestle2026a"></a></p>
+  <div class="people">
+    <div class="card"><span class="muted">Verwaltungsratspräsident</span><b>Pablo Isla</b><span class="muted">seit Oktober 2025<a class="r" data-s="nestle2026a"></a></span></div>
+    <div class="card"><span class="muted">CEO</span><b>Philipp Navratil</b><span class="muted">seit September 2025<a class="r" data-s="nestle2026a"></a></span></div>
+    <div class="card"><span class="muted">CFO</span><b>Anna Manz</b><span class="muted">Finanzchefin<a class="r" data-s="nestle2026a"></a></span></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Aufbau</h3>
+      <div class="orgchart">
+        <div class="ob top">Verwaltungsrat &amp; Konzernleitung</div>
+        <div class="oline"></div>
+        <div class="ocols">
+          <div><span class="muted">Geografische Zonen</span><div class="ob z">Americas</div><div class="ob z">Asien, Ozeanien, Afrika</div><div class="ob z">Europa</div></div>
+          <div><span class="muted">Global geführte Geschäfte</span><div class="ob g">Nestlé Health Science</div><div class="ob g">Nespresso</div><div class="ob g">Waters &amp; Premium Beverages</div></div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:12px">Der neue CEO will den Konzern um vier Geschäfte ordnen: Kaffee, PetCare, Nutrition &amp; Health Science, Food &amp; Snacks.<a class="r" data-s="swissinfo"></a></p>
+    </div>
+    <div class="grid2" style="gap:12px;align-content:start">
+      <div class="kpi"><b>271.000</b><span>Mitarbeitende weltweit, Ende 2025<a class="r" data-s="nestle2026a"></a></span></div>
+      <div class="kpi"><b>6.449</b><span>in Deutschland, 31.12.2025<a class="r" data-s="nestleDEkennz"></a></span></div>
+      <div class="kpi"><b>–16.000</b><span>Stellen in zwei Jahren geplant: 12.000 Büro, 4.000 Produktion<a class="r" data-s="justfood"></a></span></div>
+      <div class="kpi"><b>3 Mrd.</b><span>CHF Sparziel bis Ende 2027<a class="r" data-s="justfood"></a></span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- FINANZEN -->
+<section class="band soft" id="finanzen"><div class="wrap">
+  <h2>Finanzen: mehr Wachstum, weniger Gewinn</h2>
+  <p class="lead muted">Werte in Mrd. CHF, Geschäftsjahr = Kalenderjahr. Wählen Sie eine Kennzahl und fahren Sie über die Punkte.<a class="r" data-s="nestle2022"></a><a class="r" data-s="nestle2023"></a><a class="r" data-s="nestle2024"></a><a class="r" data-s="nestle2025"></a><a class="r" data-s="nestle2026a"></a></p>
+  <div class="tabs" id="finTabs" role="tablist"></div>
+  <div class="card"><div class="fig" id="fig"><svg id="finSvg" role="img" aria-label="Zeitreihe"></svg><div class="tip" id="tip"></div></div>
+    <p class="muted" id="finNote" style="margin-top:10px"></p></div>
+
+  <h3 style="margin:30px 0 12px">Geschäftsjahr 2025 gegenüber 2024<a class="r" data-s="nestle2026b"></a></h3>
+  <div class="kpis">
+    <div class="kpi"><b>89,5 Mrd.</b><span>Umsatz</span><br><em class="down">▼ 2,0 %</em></div>
+    <div class="kpi"><b>3,5 %</b><span>Organisches Wachstum</span><br><em class="up">▲ von 2,2 %</em></div>
+    <div class="kpi"><b>16,1 %</b><span>UTOP-Marge (operativ, ohne Einmaleffekte)</span><br><em class="down">▼ von 17,2 %</em></div>
+    <div class="kpi"><b>9,0 Mrd.</b><span>Reingewinn</span><br><em class="down">▼ 17,0 %</em></div>
+    <div class="kpi"><b>9,2 Mrd.</b><span>Freier Cashflow</span><br><em class="down">▼ 14,2 %</em></div>
+    <div class="kpi"><b>3,10 CHF</b><span>Dividende je Aktie</span><br><em class="up">▲ von 3,05</em></div>
+  </div>
+  <p class="muted" style="margin-top:12px">1. Halbjahr 2026: organisches Wachstum +3,6 %, davon 1,5 % Menge; Reingewinn 3,5 Mrd. CHF (–31 %), u. a. wegen des Rückrufs von Säuglingsnahrung.<a class="r" data-s="nestle2026c"></a></p>
+</div></section>
+
+<section class="band soft" id="finanzen-markt"><div class="wrap">
+  <h2>Marktposition: Wo Nestlé sein Geld verdient</h2>
+  <div class="grid2" style="margin-top:18px;align-items:start">
+    <div class="card">
+      <h3>Umsatz 2025 nach Region und Geschäft (Mrd. CHF)<a class="r" data-s="finanzen2026"></a></h3>
+      <div class="bars" id="bars" style="margin-top:10px"></div>
+      <p class="muted" id="barNote" aria-live="polite" style="margin-top:8px">Tippen Sie auf eine Einheit für ihren Anteil am Konzernumsatz.</p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <h3>Marktposition</h3>
+        <ul style="padding-left:20px;margin:10px 0 0">
+          <li>Seit 1971 größter Nahrungsmittelkonzern der Welt<a class="r" data-s="hls"></a></li>
+          <li>Purina: Nr. 1 in Nordamerika, Nr. 2 weltweit<a class="r" data-s="nestle2026a"></a></li>
+          <li>Americas ist mit 38,5 % des Umsatzes der größte Markt, Europa liegt bei 19,6 %<a class="r" data-s="finanzen2026"></a></li>
+        </ul>
+      </div>
+      <h3 style="margin-bottom:10px">Aktie, Stand 29.11.2026<a class="r" data-s="six"></a></h3>
+      <div class="grid2" style="gap:12px">
+        <div class="kpi"><b>87,34 CHF</b><span>Kurs · seit Jahresbeginn +10,9 %</span></div>
+        <div class="kpi"><b>225 Mrd.</b><span>Börsenwert in CHF</span></div>
+        <div class="kpi"><b>≈ 25</b><span>KGV (Kurs / Gewinn je Aktie 2025)</span></div>
+        <div class="kpi"><b>≈ 3,5 %</b><span>Dividendenrendite (3,10 / Kurs)</span></div>
+      </div>
+    </div>
+  </div>
+
+</div></section>
+
+<!-- URTEIL -->
+<section class="band" id="urteil"><div class="wrap">
+  <h2>Urteil: Wiegen Sie selbst ab</h2>
+  <p class="lead muted">Haken Sie an, welche Argumente Sie überzeugen. Die Waage zeigt Ihr Ergebnis; unser Gruppenurteil steht darunter.</p>
+  <div class="scale-wrap" style="margin-top:20px">
+    <div id="args"></div>
+    <div class="card" style="position:sticky;top:90px">
+      <svg viewBox="0 0 400 260" width="100%" role="img" aria-label="Waage">
+        <polygon points="200,80 170,230 230,230" fill="#6b4a35"/><rect x="140" y="226" width="120" height="16" rx="6" fill="#3a2a20"/>
+        <g class="beam" id="beam">
+          <rect x="40" y="64" width="320" height="12" rx="6" fill="#3a2a20"/>
+          <line x1="60" y1="76" x2="60" y2="130" stroke="#b8864b" stroke-width="3"/><line x1="340" y1="76" x2="340" y2="130" stroke="#b8864b" stroke-width="3"/>
+          <path d="M20 130 h80 a40 22 0 0 1 -80 0z" fill="#4f7d3a"/><path d="M300 130 h80 a40 22 0 0 1 -80 0z" fill="#b4472f"/>
+          <text x="60" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#4f7d3a">dafür</text>
+          <text x="340" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#b4472f">dagegen</text>
+        </g>
+        <circle cx="200" cy="70" r="12" fill="#d2ad62"/>
+      </svg>
+      <div class="verdict-out" id="vOut"></div>
+      <p style="margin-top:14px"><b>Antwort auf die Leitfrage:</b> Nestlé behauptet seine Marktposition über Differenzierung – starke Marken, Preissetzungsmacht und Präsenz in jedem Kanal. Zukunftsfähig ist sie nur bedingt: 2025 kam das Wachstum fast nur über Preise, der Gewinn sank, und die Reputation ist belastet. Entscheidend wird, ob das Mengenwachstum 2026 anhält.</p>
+      <p class="muted" style="margin-top:10px"><b>Unser Gesamturteil:</b> Nestlé ist wirtschaftlich leistungsfähig und weist ökologische Fortschritte aus. Der Anspruch „Good food, Good life“ ist aber nicht in allen Bereichen überzeugend belegt – Marktstärke und berechtigte Kritik bestehen gleichzeitig.</p>
+    </div>
+  </div>
+</div></section>
+
+
+<!-- QUELLEN -->
+<section class="band" id="quellen"><div class="wrap">
+  <h2>Quellenverzeichnis</h2>
+  <p class="muted">Die hochgestellten Ziffern auf der Seite führen zum jeweiligen Eintrag.</p>
+  <ol class="src" id="src" style="margin-top:18px"></ol>
+</div></section>
+
+</main>
+<footer><div class="wrap">Gruppenarbeit Unternehmensanalyse Nestlé · Risk and Insurance, TH Köln · Stand 29.11.2026 · Nicht mit Nestlé verbunden.</div></footer>
+
+<div id="tbar" role="region" aria-label="Präsentations-Timer">
+  <span class="prog" id="tProg"></span>
+  <span class="clock" id="tClock">10:00</span><span class="plan" id="tPlan">bereit</span>
+  <button id="tStart">Start</button><button id="tReset">Reset</button>
+  <span class="sp"></span>
+  <span class="pos pres-only" id="pPos"></span>
+  <button class="pres-only" id="pPrev">← Zurück</button><button class="pres-only" id="pNext">Weiter →</button><button class="pres-only" id="pEnd">Beenden</button>
+</div>
+<script>
+{
+const $ = s => document.querySelector(s);
+
+/* ---------- Quellen ---------- */
+const S = {
+  rossmannA:{a:"Dirk Rossmann GmbH",y:"o.J.a",t:"Nescafé günstig online bestellen",u:"https://www.rossmann.de/de/alle-marken/nescafe/c/online-dachmarke_4455538",z:"27.11.2026"},
+  rossmannB:{a:"Dirk Rossmann GmbH",y:"o.J.b",t:"NESCAFÉ Gold Original Löslicher Bohnenkaffee, vollmundiges Aroma, Arabica, 100 g",u:"https://www.rossmann.de/de/lebensmittel-nescafe-gold-original-loeslicher-bohnenkaffee-vollmundiges-aroma-arabica-100-g/p/7613036310116",z:"27.11.2026"},
+  dairyrep:{a:"DairyReporter",y:"2026",t:"Four lessons from Nestlé’s emissions report – and the gaps behind the gains",u:"https://www.dairyreporter.com/Article/2026/03/19/nestles-2025-climate-progress-gains-in-regenerative-ag-gaps-remain/",z:"29.11.2026"},
+  hls:{a:"Historisches Lexikon der Schweiz",y:"2010",t:"Nestlé",u:"https://hls-dhs-dss.ch/de/articles/041776/2010-09-07/",z:"29.11.2026"},
+  justfood:{a:"Just Food",y:"2025",t:"Nestlé plans 16,000 job cuts as new CEO Philipp Navratil sets out strategy",u:"https://www.just-food.com/newsletters/nestle-plans-16000-job-cuts-as-new-ceo-philipp-navratil-sets-out-strategy/",z:"27.11.2026"},
+  lmpraxis:{a:"Lebensmittel Praxis",y:"o.J.",t:"Preisanstieg: Kaffee verteuert sich spürbar",u:"https://lebensmittelpraxis.de/handel-aktuell/43916-preisanstieg-kaffee-verteuert-sich-spuerbar.html",z:"27.11.2026"},
+  neueverp:{a:"Middendorf, E.",y:"2023",t:"Nescafé bringt neuen Nachfüllbeutel auf den Markt, in: neue verpackung, 15.03.2023",u:"https://www.neue-verpackung.de/markt/nescafe-bringt-neuen-nachfuellbeutel-auf-den-markt/2275867",z:"29.11.2026"},
+  nescafe:{a:"NESCAFÉ Deutschland",y:"o.J.",t:"NESCAFÉ Gold – Produktinfos, Rezepte & Service",u:"https://www.nescafe.com/de/",z:"27.11.2026"},
+  nestleDEportrait:{a:"Nestlé Deutschland AG",y:"o.J.a",t:"Henri Nestlé – Ein Tüftler mit vielen Talenten",u:"https://www.nestle.de/unternehmen/geschichte/portrait-heinrich-nestle",z:"29.11.2026"},
+  nestleDEzeit:{a:"Nestlé Deutschland AG",y:"o.J.b",t:"Unser Zeitstrahl zur Geschichte Nestlé Deutschlands",u:"https://www.nestle.de/unternehmen/geschichte/zeitstrahl",z:"29.11.2026"},
+  nestleDEkennz:{a:"Nestlé Deutschland AG",y:"2026",t:"Aktuelle Kennzahlen auf einen Blick",u:"https://www.nestle.de/unternehmen/kennzahlen",z:"27.11.2026"},
+  nestle2022:{a:"Nestlé S.A.",y:"2022",t:"Annual Review 2021 (deutsche Fassung)",u:"https://www.nestle.com/sites/default/files/2022-03/2021-annual-review-de.pdf",z:"29.11.2026"},
+  nestle2023:{a:"Nestlé S.A.",y:"2023",t:"Annual Review 2022 (deutsche Fassung)",u:"https://www.nestle.com/sites/default/files/2023-03/2022-annual-review-de.pdf",z:"29.11.2026"},
+  nestle2024:{a:"Nestlé S.A.",y:"2024",t:"Annual Review 2023 (deutsche Fassung)",u:"https://www.nestle.com/sites/default/files/2024-02/2023-annual-review-de.pdf",z:"29.11.2026"},
+  nestle2025:{a:"Nestlé S.A.",y:"2025a",t:"Annual Review 2024 (deutsche Fassung)",u:"https://www.nestle.com/sites/default/files/2025-02/annual-review-2024-de.pdf",z:"29.11.2026"},
+  cocoa:{a:"Nestlé S.A.",y:"2025b",t:"Nestlé Cocoa Plan – Annual Progress Report Summary 2024",u:"https://www.nestlecocoaplan.com/sites/default/files/2025-07/Nestl%C3%A9%20Cocoa%20Plan%20Progress%20Report%202024.pdf",z:"29.11.2026"},
+  nestle2026a:{a:"Nestlé S.A.",y:"2026a",t:"Annual Review 2025 / Geschäftsbericht 2025 (deutsche Fassung)",u:"https://www.nestle.com/sites/default/files/2026-02/annual-review-2025-de.pdf",z:"29.11.2026"},
+  nestle2026b:{a:"Nestlé S.A.",y:"2026b",t:"Full-year results 2025 and strategic update (Medienmitteilung vom 19.02.2026)",u:"https://www.nestle.com/media/mediaeventscalendar/allevents/2025-full-year-results",z:"29.11.2026"},
+  nestle2026c:{a:"Nestlé S.A.",y:"2026c",t:"Halbjahresbericht 2026",u:"https://www.nestle.com/sites/default/files/2026-07/half-year-report-2026-de.pdf",z:"29.11.2026"},
+  finanzen2026:{a:"Nestlé S.A./finanzen.net",y:"2026",t:"Press Release: Nestlé Full-year results 2025 – Annex und Segmente (19.02.2026)",u:"https://www.finanzen.net/nachricht/aktien/press-release-nestle-full-year-results-2025-and-5-15502182",z:"27.11.2026"},
+  bennett:{a:"Bennett, S.",y:"2026",t:"Nescafé Marketing Strategy: How the Coffee Giant Keeps Winning Younger Drinkers, in: Growth Navigate Funding, 12.09.2026",u:"https://growthnavigatefunding.net/nescafe-marketing-strategy/",z:"29.11.2026"},
+  porter1980:{a:"Porter, M. E.",y:"1980",t:"Competitive Strategy. Techniques for Analyzing Industries and Competitors, New York: Free Press"},
+  porter1985:{a:"Porter, M. E.",y:"1985",t:"Competitive Advantage. Creating and Sustaining Superior Performance, New York: Free Press"},
+  six:{a:"SIX Swiss Exchange",y:"2026",t:"Nestlé N – Share Details (CH0038863350)",u:"https://www.six-group.com/en/market-data/shares/share-explorer/share-details.CH0038863350CHF4.html",z:"29.11.2026"},
+  srf:{a:"SRF",y:"o.J.",t:"Der Milchpulver-Skandal von Nestlé",u:"https://www.srf.ch/news/wirtschaft/nestle-und-sein-milchpulver-eine-erfolgs-und-leidensgeschichte",z:"29.11.2026"},
+  swissinfo:{a:"SWI swissinfo.ch/Financial Times",y:"2025",t:"New Nestlé boss plots strategic overhaul to reignite growth",u:"https://www.swissinfo.ch/eng/workplace/new-nestlé-boss-plots-strategic-overhaul-to-reignite-growth/90885984",z:"27.11.2026"},
+  swissbuy:{a:"SWI swissinfo.ch/Keystone-SDA",y:"2024",t:"Nestlé completes CHF20 billion share buyback programme",u:"https://www.swissinfo.ch/eng/multinational-companies/nestlé-completes-20-billion-share-buyback-program/88635933",z:"29.11.2026"},
+  tonline:{a:"t-online/dpa",y:"2024",t:"Nestlé wegen Zucker in Baby-Nahrung in der Kritik, 18.04.2024",u:"https://www.t-online.de/finanzen/aktuelles/id_100388180/nestle-wegen-zucker-in-baby-nahrung-in-der-kritik.html",z:"29.11.2026"}
+};
+const keys = Object.keys(S).sort((a,b)=>(S[a].a+S[a].y).localeCompare(S[b].a+S[b].y,'de'));
+const num = k => keys.indexOf(k)+1;
+const ref = k => `<a class="r" data-s="${k}"></a>`;
+const fillRefs = root => root.querySelectorAll('a.r[data-s]').forEach(a=>{ a.textContent='['+num(a.dataset.s)+']'; a.href='#q-'+a.dataset.s; });
+
+/* ---------- Gründung ---------- */
+const STEPS = [
+  ["1866","Die Brüder Page gründen Anglo-Swiss","Die US-Amerikaner Charles und George Page bauen in Cham die erste europäische Kondensmilchfabrik auf – später der Fusionspartner von Nestlé."+ref("hls")],
+  ["Vevey","Vom Apothekergehilfen zum Tüftler","Heinrich Nestle legt in Vevey die Prüfung zum Apothekergehilfen ab und nennt sich fortan Henri Nestlé. Als Ausländer darf er keine eigene Apotheke eröffnen."+ref("nestleDEportrait")],
+  ["Kapital","Das Startkapital: ein Haus mit Mühle","Er kauft ein Wohnhaus mit Mühle und Schnapsbrennerei und richtet ein Labor ein. Liköre, Öle, Zement und Dünger bringen keinen dauerhaften Erfolg. Eine Summe nennt Nestlé nicht."+ref("nestleDEportrait")],
+  ["1867","Das Kindermehl","Milch, Brot und Zucker: Mit dem Kindermehl erholt sich der frühgeborene Jules Wanner – der Durchbruch. Nestlé schickt Proben an Ärzte und Apotheken und gestaltet aus seinem Familienwappen das Logo."+ref("nestleDEportrait")],
+  ["1875","Verkauf samt Namen","Nach sechs Jahren wird das Kindermehl in 18 Ländern verwendet. Henri Nestlé verkauft das Unternehmen inklusive Namen an Marquis, Monnerat und Roussy."+ref("nestleDEportrait")],
+  ["1905","Zwei Wurzeln werden ein Konzern","Anglo-Swiss und Nestlé fusionieren – mit Sitz in Cham und Vevey."+ref("hls")]
+];
+let st = 0;
+$('#steps').innerHTML = STEPS.map((s,i)=>`<button data-i="${i}"><b>${s[0]}</b>${s[1]}</button>`).join('');
+function showStep(i){
+  st = Math.max(0,Math.min(STEPS.length-1,i));
+  const s = STEPS[st];
+  $('#stYr').textContent = s[0]; $('#stT').textContent = s[1]; $('#stD').innerHTML = s[2]; fillRefs($('#stD'));
+  document.querySelectorAll('#steps button').forEach((b,k)=>b.classList.toggle('on',k===st));
+  $('#stPrev').disabled = st===0; $('#stNext').textContent = st===STEPS.length-1 ? 'Von vorn' : 'Weiter →';
+}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) showStep(+b.dataset.i);});
+$('#stPrev').onclick=()=>showStep(st-1);
+$('#stNext').onclick=()=>showStep(st===STEPS.length-1?0:st+1);
+showStep(0);
+
+/* ---------- Zeitstrahl ---------- */
+const TL = [
+  ["1866","Anglo-Swiss in Cham","Erste europäische Kondensmilchfabrik der Brüder Page.","Ursprung des Milchgeschäfts, bis heute ein Kernbereich.","hls"],
+  ["1867","Kindermehl von Henri Nestlé","Säuglingsnahrung aus Milch, Brot und Zucker.","Ernährung von Säuglingen bleibt ein großer Umsatzbringer – und ein Reputationsrisiko.","nestleDEportrait"],
+  ["1905","Fusion zur Nestlé & Anglo-Swiss","Zwei international ausgerichtete Milchunternehmen werden eins.","Grundlage für Größe und weltweite Präsenz.","hls"],
+  ["1929","Schokolade: Peter, Cailler, Kohler","Übernahme der Schweizer Schokoladengruppe.","Weniger Abhängigkeit von Milch, Start des Süßwarengeschäfts.","hls"],
+  ["1938","Nescafé","Nestlé entwickelt den ersten löslichen Kaffee.","Ursprung des heute größten Kerngeschäfts Kaffee.","hls"],
+  ["1947","Fusion mit Maggi","Nestlé und Maggi werden zur Nestlé Alimentana AG.","Einstieg in Suppen, Saucen und Würze.","nestleDEzeit"],
+  ["1970er","Babymilch-Skandal","Werbung für Milchpulver in ärmeren Ländern; falsche Zubereitung mit unsauberem Wasser machte Babys krank. Aktivisten wurden verklagt.","Prägt das Image bis heute.","srf",1],
+  ["1985–88","Carnation, Rowntree, Buitoni","Große Zukäufe in den USA und bei Süßwaren und Pasta.","Breites Portfolio und Marktanteile in neuen Märkten.","hls"],
+  ["2011","Nestlé Health Science","Gründung des Bereichs für Ernährung und Gesundheit.","Gesundheit als Wachstumsfeld.","nestleDEzeit"],
+  ["2024","Zucker in Babynahrung","Public Eye findet Zuckerzusatz in Babynahrung für ärmere Länder, nicht aber in Deutschland, Frankreich, Großbritannien.","Neue Reputationskrise im alten Kernfeld.","tonline",1]
+];
+let ti = 2;
+$('#tlYears').innerHTML = TL.map((t,i)=>`<button role="tab" data-i="${i}" class="${t[5]?'crit':''}">${t[0]}</button>`).join('');
+function showTL(i){
+  ti = Math.max(0,Math.min(TL.length-1,i)); const t = TL[ti];
+  $('#tlBig').textContent = t[0]; $('#tlT').textContent = t[1];
+  $('#tlD').innerHTML = t[2] + ref(t[4]); fillRefs($('#tlD'));
+  $('#tlW').innerHTML = '<b>Warum relevant?</b> ' + t[3];
+  $('#tlCrit').hidden = !t[5];
+  document.querySelectorAll('#tlYears button').forEach((b,k)=>{b.classList.toggle('on',k===ti); b.setAttribute('aria-selected',k===ti);});
+  $('#tlDot').style.left = `calc(${ti/(TL.length-1)*100}% - 7px)`;
+}
+$('#tlYears').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) showTL(+b.dataset.i);});
+$('#tlYears').addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); showTL(ti+(e.key==='ArrowRight'?1:-1));
+    const b=document.querySelectorAll('#tlYears button')[ti]; b.focus(); b.scrollIntoView({block:'nearest',inline:'center'}); }
+});
+showTL(ti);
+
+/* ---------- Marketing-Mix ---------- */
+const MM = [
+  ["Produkt", ["<b>Produktkern:</b> Kaffee in Sekunden, ohne Maschine – heißes Wasser genügt"+ref("nescafe"),"<b>Design:</b> Glas mit goldenem Deckel und dunklem Etikett mit goldenen Akzenten signalisiert Hochwertigkeit"+ref("rossmannB"),"<b>Verpackung:</b> schützt vor Aromaverlust; das Etikett informiert über Inhalt und Zubereitung"+ref("rossmannB"),"<b>Marke:</b> sofort erkennbar an „Nescafé“, „Gold“ und goldenem Deckel – steht für Bekanntheit und Verlässlichkeit"+ref("rossmannA"),"<b>Service:</b> vor dem Kauf Rezepte, Tipps und Newsletter, nach dem Kauf Verbraucherservice"+ref("nescafe")]],
+  ["Konditionen", ["Ziel: höhere Marge als Nescafé Classic, Stammkunden binden","Preiserhöhungen wegen gestiegener Rohstoffkosten durch Dürre in Brasilien"+ref("lmpraxis"),"Preisfolger statt Preiskampf; der Nachfüllbeutel ist günstiger als das Glas"+ref("neueverp")]],
+  ["Distribution", ["Fast ausschließlich indirekt über Einzel- und Großhandel"+ref("rossmannA"),"Multi-Channel: Supermarkt und Drogerie (Glas, Nachfüllbeutel), Kiosk und Tankstelle (kleine Portionen), online (Vorratskauf)"+ref("rossmannB"),"E-Commerce: 20,5 % des Konzernumsatzes 2025"+ref("nestle2026b")]],
+  ["Kommunikation", ["„Brand Building the Nestlé Way“: Budget auf strategische Marken bündeln"+ref("nestle2026a"),"Werbung und Marketing: 8,6 % vom Umsatz 2025"+ref("nestle2026b"),"2015 verlegte Nescafé als erste globale Marke seine Websites auf Tumblr – um Jugendliche anzusprechen"+ref("bennett")]]
+];
+function showMM(i){
+  $('#mmT').textContent = MM[i][0]; $('#mmL').innerHTML = MM[i][1].map(x=>`<li>${x}</li>`).join(''); fillRefs($('#mmL'));
+  document.querySelectorAll('.wheel .pb').forEach((b,k)=>{b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',k===i);});
+}
+$('#wheel').addEventListener('click',e=>{const b=e.target.closest('.pb'); if(b) showMM(+b.dataset.p);});
+showMM(0);
+
+const CAT = [
+  ["Konzern",89.5,0.8,2.8,3.5],["Getränke inkl. Kaffee",25.1,0.7,6.6,7.3],["Süßwaren",8.7,-0.7,8.8,8.2],
+  ["PetCare",18.4,2.6,-0.4,2.2],["Wasser",3.1,1.0,2.9,3.9],["Milch & Eis",9.7,0.8,0.5,1.3],
+  ["Nutrition & Health",14.3,0.1,0.5,0.6],["Fertiggerichte",10.1,-0.2,-0.1,-0.4]
+];
+const sel = new Set([0,1,2]);
+const de = (v,d=1)=>v.toFixed(d).replace('.',',');
+$('#cats').innerHTML = CAT.map((c,i)=>`<button data-i="${i}" aria-pressed="${sel.has(i)}">${c[0]}</button>`).join('');
+function drawPV(){
+  const min=-1.5,max=10,p=v=>(v-min)/(max-min)*100;
+  $('#pv').innerHTML = [...sel].sort((a,b)=>a-b).map(i=>{
+    const [n,s,rig,pr,og]=CAT[i]; const segs=[];
+    const a = Math.max(rig,0);
+    segs.push(rig>=0?[p(0),p(rig),'var(--coffee)']:[p(rig),p(0),'var(--coffee)']);
+    segs.push(pr>=0?[p(a),p(a+pr),'var(--caramel)']:[p(a+pr),p(a),'repeating-linear-gradient(45deg,var(--caramel) 0 4px,transparent 4px 8px)']);
+    return `<div class="pvrow"><div><b style="font-size:14.5px;line-height:1.2;display:block">${n}</b><span class="muted" style="font-size:13px">${de(s)} Mrd.</span></div>
+      <div class="pvtrack" title="Menge ${de(rig)} %, Preis ${de(pr)} %">${segs.map(([l,r,c])=>`<i class="seg" style="left:${l}%;width:${Math.max(r-l,.3)}%;background:${c}"></i>`).join('')}<i class="z" style="left:${p(0)}%"></i></div>
+      <div class="pvv">${og>0?'+':''}${de(og)} %</div></div>`;
+  }).join('') || '<p class="muted">Bitte mindestens eine Kategorie wählen.</p>';
+  document.querySelectorAll('#cats button').forEach((b,k)=>{b.classList.toggle('on',sel.has(k)); b.setAttribute('aria-pressed',sel.has(k));});
+  $('#pvNote').textContent = 'Lesart: Bei Getränken (inkl. Kaffee) stammen 6,6 von 7,3 Prozentpunkten aus Preiserhöhungen; bei Süßwaren sinkt die Menge, der Umsatz steigt trotzdem. Schraffiert = negativer Preiseffekt.';
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; sel.has(i)?sel.delete(i):sel.add(i); drawPV();});
+drawPV();
+
+/* ---------- Porter ---------- */
+const PO = [
+  ["Kostenführerschaft",0,"Nicht Nestlés Strategie: Der Konzern spart zwar intern (Sparziel 3 Mrd. CHF), erhöht aber gleichzeitig die Preise – er ist kein Preisführer."+ref("justfood")],
+  ["Differenzierung",1,"Kernstrategie: Starke Marken im Massenmarkt – Kaffee mit Nescafé, Nespresso und Starbucks-Produkten; Purina ist Nr. 1 in Nordamerika und Nr. 2 weltweit. Die Kerngeschäfte stehen für rund 70 % des Umsatzes."+ref("nestle2026a")],
+  ["Kostenfokus",0,"Kaum relevant: In Teilmärkten ist keine Billigstrategie erkennbar."],
+  ["Differenzierungsfokus",1,"Ergänzung: profitable Nischen wie Diät-Tiernahrung und Health-Science-Produkte – margenstark und schnell wachsend."+ref("nestle2026a")]
+];
+document.querySelectorAll('#porter button').forEach(b=>{const c=PO[+b.dataset.c]; b.className=c[1]?'yes':''; b.innerHTML=`<b>${c[0]}</b><span class="verdict-tag ${c[1]?'y':'n'}">${c[1]?'Nestlé':'nicht Nestlé'}</span>`;});
+function showPO(i){
+  const c=PO[i]; $('#poT').textContent=c[0]; $('#poD').innerHTML=c[2]; fillRefs($('#poD'));
+  $('#poTag').className='verdict-tag '+(c[1]?'y':'n'); $('#poTag').textContent=c[1]?'trifft auf Nestlé zu':'trifft nicht zu';
+  document.querySelectorAll('#porter button').forEach(b=>b.classList.toggle('on',+b.dataset.c===i));
+}
+$('#porter').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) showPO(+b.dataset.c);});
+showPO(1);
+
+/* ---------- Organisation ---------- */
+const UNITS = [["Zone Americas",34.5,"var(--cocoa)"],["Zone Asien, Ozeanien, Afrika",20.6,"var(--cocoa)"],["Zone Europa",17.6,"var(--cocoa)"],
+  ["Health Science",6.6,"var(--caramel)"],["Nespresso",6.5,"var(--caramel)"],["Waters & Premium Beverages",3.5,"var(--caramel)"]];
+$('#bars').innerHTML = UNITS.map((u,i)=>`<button class="row" data-i="${i}"><span>${u[0]}</span><span class="tr"><i style="width:${u[1]/34.5*100}%;background:${u[2]}"></i></span><span class="v">${de(u[1])}</span></button>`).join('')
+  + '<div class="legend" style="margin-top:6px"><span><i style="background:var(--cocoa)"></i>geografische Zone</span><span><i style="background:var(--caramel)"></i>global geführtes Geschäft</span></div>';
+$('#bars').addEventListener('click',e=>{const b=e.target.closest('.row'); if(!b) return; const u=UNITS[+b.dataset.i];
+  document.querySelectorAll('#bars .row').forEach(r=>r.classList.toggle('on',r===b));
+  $('#barNote').textContent = `${u[0]}: ${de(u[1])} Mrd. CHF = ${de(u[1]/89.49*100)} % des Konzernumsatzes 2025.`;});
+
+/* ---------- Finanzen ---------- */
+const YRS=[2020,2021,2022,2023,2024,2025];
+const FIN = {
+  "Umsatz":[[84.3,87.1,94.4,93.0,91.4,89.5],"Höchststand 2022; seitdem sinkt der Umsatz, auch weil Nestlé in Franken berichtet und Wechselkurse drücken."],
+  "Reingewinn":[[12.2,16.9,9.3,11.2,10.9,9.0],"2021 ist ein Ausreißer durch den Verkauf von L'Oréal-Aktien; 2025 fiel der Gewinn um 17 %."],
+  "Freier Cashflow":[[10.2,8.7,6.6,10.4,10.7,9.2],"Das Geld, das nach Investitionen übrig bleibt – Basis für Dividenden und Schuldenabbau."],
+  "Nettoverschuldung":[[31.3,32.9,48.2,49.6,56.0,51.4],"Starker Anstieg ab 2022, vor allem durch Aktienrückkäufe von 20 Mrd. CHF (2022–2024)."+ref("swissbuy")+" 2025 sinkt sie wieder."]
+};
+let metric="Umsatz";
+$('#finTabs').innerHTML = Object.keys(FIN).map(k=>`<button role="tab" data-k="${k}">${k}</button>`).join('');
+const svg=$('#finSvg'), fig=$('#fig'), tip=$('#tip');
+function drawFin(){
+  const W=svg.clientWidth, H=svg.clientHeight, narrow=W<520; if(!W) return;
+  const d=FIN[metric][0], max=Math.ceil(Math.max(...d)*1.15/10)*10;
+  const L=narrow?34:48, R=16, T=24, B=36, x=i=>L+(W-L-R)*i/(d.length-1), y=v=>T+(H-T-B)*(1-v/max);
+  let h='';
+  for(let g=0; g<=max; g+=max/5){ h+=`<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${L-8}" y="${y(g)+5}" text-anchor="end" font-size="13" fill="var(--muted)">${Math.round(g)}</text>`; }
+  h+=`<path d="M${x(0)},${y(0)} ${d.map((v,i)=>`L${x(i)},${y(v)}`).join(' ')} L${x(d.length-1)},${y(0)}Z" fill="var(--caramel)" opacity=".15"/>`;
+  h+=`<polyline points="${d.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="var(--coffee)" stroke-width="4" stroke-linejoin="round"/>`;
+  d.forEach((v,i)=>{ h+=`<circle class="pt" data-i="${i}" cx="${x(i)}" cy="${y(v)}" r="${narrow?7:9}" fill="var(--bg)" stroke="var(--coffee)" stroke-width="4" tabindex="0"/>`;
+    if(!narrow) h+=`<text x="${x(i)}" y="${y(v)-16}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${de(v)}</text>`;
+    h+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="13" fill="var(--muted)">${narrow?"'"+String(YRS[i]).slice(2):YRS[i]}</text>`; });
+  svg.innerHTML=h;
+  $('#finNote').innerHTML = FIN[metric][1]; fillRefs($('#finNote'));
+  document.querySelectorAll('#finTabs button').forEach(b=>{b.classList.toggle('on',b.dataset.k===metric); b.setAttribute('aria-selected',b.dataset.k===metric);});
+}
+const showTip = c => { const i=+c.dataset.i; tip.textContent=`${YRS[i]}: ${de(FIN[metric][0][i])} Mrd. CHF`; tip.style.left=c.getAttribute('cx')+'px'; tip.style.top=c.getAttribute('cy')+'px'; tip.style.opacity=1; };
+svg.addEventListener('pointerover',e=>{ if(e.target.classList.contains('pt')) showTip(e.target); });
+svg.addEventListener('focusin',e=>{ if(e.target.classList.contains('pt')) showTip(e.target); });
+svg.addEventListener('pointerout',()=>tip.style.opacity=0);
+svg.addEventListener('focusout',()=>tip.style.opacity=0);
+$('#finTabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b){metric=b.dataset.k; drawFin();}});
+const finRO = new ResizeObserver(drawFin); finRO.observe(svg);
+
+
+/* ---------- Urteil ---------- */
+const ARG = [
+  [1,2,"Marktmacht","89,5 Mrd. CHF Umsatz in 185 Ländern, starke Marken in jedem Kanal","nestle2026a"],
+  [1,2,"Klimaziel übertroffen","Emissionen –24,5 % gegenüber 2018 (Ziel 20 %), regenerative Zutaten 27,6 % (Ziel 20 %)","nestle2026a"],
+  [1,1,"Menge zieht an","Reales internes Wachstum 1,5 % im 1. Halbjahr 2026","nestle2026c"],
+  [1,1,"Kinderarbeits-Monitoring","123.953 Haushalte im Kakaoanbau erfasst (Ende 2024)","cocoa"],
+  [0,2,"Gewinn bricht ein","Reingewinn –17 %, Wachstum 2025 fast nur über Preise (RIG 0,8 %)","nestle2026b"],
+  [0,1,"Umweltziele verfehlt","Abholzungsfrei 96,7 % statt 100 %, Neukunststoff –28 % statt –33 %","dairyrep"],
+  [0,2,"Aktionäre vor Beschäftigten","20 Mrd. CHF Aktienrückkauf, gleichzeitig 277.000 → 271.000 Beschäftigte","swissbuy"],
+  [0,2,"Kritik an Babynahrung","Zuckerzusatz in ärmeren Ländern (2024), Rückruf von Säuglingsnahrung 2026","tonline"]
+];
+$('#args').innerHTML = `<h3 style="color:var(--pos);margin-bottom:10px">Spricht dafür</h3>` +
+  ARG.map((a,i)=>a[0]?arg(a,i):'').join('') + `<h3 style="color:var(--neg);margin:18px 0 10px">Spricht dagegen</h3>` + ARG.map((a,i)=>a[0]?'':arg(a,i)).join('');
+function arg(a,i){ return `<label class="arg ${a[0]?'pro':'con'}"><input type="checkbox" data-i="${i}" checked><span><b>${a[2]}</b> <span class="chip" style="padding:0 8px;font-size:12px">Gewicht ${a[1]}</span><small>${a[3]}${ref(a[4])}</small></span></label>`; }
+fillRefs($('#args'));
+function weigh(){
+  let pro=0,con=0; document.querySelectorAll('#args input').forEach(c=>{ if(!c.checked) return; const a=ARG[+c.dataset.i]; a[0]?pro+=a[1]:con+=a[1]; });
+  const diff=pro-con, ang=Math.max(-16,Math.min(16,-diff*3));
+  $('#beam').style.transform=`rotate(${ang}deg)`;
+  $('#vOut').textContent = diff>1?`Ihr Urteil: eher überzeugend (${pro} : ${con})`:diff<-1?`Ihr Urteil: eher kritisch (${pro} : ${con})`:`Ihr Urteil: ausgeglichen (${pro} : ${con})`;
+}
+$('#args').addEventListener('change',weigh); weigh();
+
+
+/* ---------- Quellen ---------- */
+$('#src').innerHTML = keys.map(k=>{ const s=S[k];
+  return `<li id="q-${k}">${s.a} (${s.y}): ${s.t}${s.u?`, <a href="${s.u}" target="_blank" rel="noopener">${s.u}</a> (Zugriff am: ${s.z})`:'.'}</li>`; }).join('');
+fillRefs(document);
+
+/* ---------- Präsentationsmodus + Timer ---------- */
+const PAGES=[...document.querySelectorAll('#main>header,#main>section')];
+const BUDGET={top:30,gruendung:75,geschichte:75,marketing:60,'marketing-preis':40,strategie:70,organisation:55,finanzen:60,'finanzen-markt':50,urteil:85,quellen:0};
+const planStart=i=>PAGES.slice(0,i).reduce((a,p)=>a+(BUDGET[p.id]||0),0);
+let pi=0, present=false;
+function goPage(i){
+  pi=Math.max(0,Math.min(PAGES.length-1,i));
+  PAGES.forEach((p,k)=>p.classList.toggle('cur',k===pi));
+  window.scrollTo(0,0);
+  fitPage();
+  $('#pPos').textContent=`${pi+1} / ${PAGES.length}`;
+  if(PAGES[pi].id==='finanzen') requestAnimationFrame(drawFin);
+  tick();
+}
+function fitPage(){
+  const c=PAGES[pi]; c.style.zoom=1;
+  const avail=innerHeight-60, h=c.scrollHeight;
+  if(h>avail) c.style.zoom=Math.max(.68,avail/h);
+}
+addEventListener('resize',()=>{ if(present) fitPage(); });
+function startPres(){ present=true; document.body.classList.add('present'); goPage(0);
+  try{ const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); r&&r.catch&&r.catch(()=>{}); }catch(e){} }
+function endPres(){ present=false; PAGES.forEach(p=>p.style.zoom=''); document.body.classList.remove('present'); PAGES.forEach(p=>p.classList.remove('cur'));
+  try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+  PAGES[pi].scrollIntoView(); requestAnimationFrame(drawFin); }
+$('#presStart').onclick=startPres;
+$('#pPrev').onclick=()=>goPage(pi-1); $('#pNext').onclick=()=>goPage(pi+1); $('#pEnd').onclick=endPres;
+document.addEventListener('keydown',e=>{
+  if(e.target.closest && e.target.closest('input,textarea,#tlYears')) return;
+  if(e.key==='p'||e.key==='P'){ present?endPres():startPres(); return; }
+  if(e.key==='t'||e.key==='T'){ toggleT(); return; }
+  if(!present) return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); goPage(pi+1); }
+  else if(['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); goPage(pi-1); }
+  else if(e.key==='Escape') endPres();
+});
+const TOTAL=600; let T={run:false,base:0,since:0};
+const el=()=>(T.base+(T.run?Date.now()-T.since:0))/1000;
+const mm=x=>{x=Math.abs(Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
+function toggleT(){ T=T.run?{run:false,base:T.base+Date.now()-T.since,since:0}:{run:true,base:T.base,since:Date.now()}; tick(); }
+$('#tStart').onclick=toggleT; $('#tReset').onclick=()=>{T={run:false,base:0,since:0};tick();};
+function tick(){
+  const e=el(), rest=TOTAL-e, b=$('#tbar');
+  $('#tClock').textContent=rest>=0?mm(rest):'+'+mm(rest);
+  b.classList.toggle('warn',rest<=120&&rest>30); b.classList.toggle('alert',rest<=30&&rest>=0); b.classList.toggle('over',rest<0);
+  $('#tStart').textContent=T.run?'Pause':(e>0?'Weiter':'Start');
+  $('#tProg').style.width=Math.min(100,e/TOTAL*100)+'%';
+  let plan='bereit';
+  if(e>0||T.run){
+    if(present){ const ps=planStart(pi), pe=ps+(BUDGET[PAGES[pi].id]||0);
+      plan = e>pe?'+'+mm(e-pe)+' hinter Plan':e<ps?mm(ps-e)+' vor Plan':'im Plan'; }
+    else plan = T.run?'läuft':'pausiert';
+  }
+  $('#tPlan').textContent=plan;
+}
+setInterval(tick,250); tick();
+
+/* ---------- aktive Navigation ---------- */
+const links=[...document.querySelectorAll('nav a.l')];
+const navIO = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)); } }),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>navIO.observe(s));
+}
+</script>
+</body>
+</html>
