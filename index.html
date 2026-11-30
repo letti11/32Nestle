@@ -187,6 +187,8 @@ body.present #main>.cur{display:block;min-height:calc(100vh - 60px)}
 body{padding-bottom:64px}
 .zf{display:block;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--gold);margin-bottom:6px}
 .closing{margin-top:24px;padding:20px 24px;border-radius:16px;background:var(--cocoa);color:#fff;font-family:Fraunces,Georgia,serif;font-size:clamp(19px,2vw,24px);line-height:1.35;text-wrap:balance}
+.lq-box{margin-top:14px;padding:18px 22px;border-radius:16px;background:var(--cocoa);color:#fff}
+.lq-box p{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2.2vw,26px);line-height:1.3;margin:0;text-wrap:balance}
 /* Quellen */
 ol.src{padding-left:28px;columns:2;column-gap:40px;font-size:14.5px}
 ol.src li{break-inside:avoid;margin-bottom:10px;overflow-wrap:anywhere;padding:2px 6px;border-radius:6px}
@@ -407,8 +409,13 @@ footer{padding:26px max(5vw,16px);font-size:14px;background:var(--cocoa);color:#
 
 <!-- URTEIL -->
 <section class="band" id="urteil"><div class="wrap">
-  <h2>Urteil: Wiegen Sie selbst ab</h2>
-  <p class="lead muted">Haken Sie an, welche Argumente Sie überzeugen. Die Waage zeigt Ihr Ergebnis; unser Gruppenurteil steht darunter.</p>
+  <h2>Urteil: Ist Nestlés Marktposition zukunftsfähig?</h2>
+  <div class="lq-box">
+    <span class="zf">Zurück zur Leitfrage</span>
+    <p>Wie behauptet Nestlé seine Marktposition als größter Lebensmittelkonzern der Welt – und ist sie zukunftsfähig?</p>
+  </div>
+  <p class="lead" style="margin-top:16px">Den ersten Teil haben Geschichte, Marketing-Mix und Strategie beantwortet: Nestlé behauptet sich über Größe, starke Marken und Preissetzungsmacht. Offen ist der zweite Teil. Dafür stellen wir die wirtschaftlichen, ökologischen und sozialen Argumente gegenüber, die wir in der Analyse gefunden haben.</p>
+  <p class="lead muted">Haken Sie an, welche Argumente Sie überzeugen. Die Waage zeigt Ihr Ergebnis; unsere Antwort auf die Leitfrage steht daneben.</p>
   <div class="scale-wrap" style="margin-top:20px">
     <div id="args"></div>
     <div class="card" style="position:sticky;top:90px">
