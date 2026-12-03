@@ -199,6 +199,10 @@ body{padding-bottom:64px}
 .fstep span{font-size:14px;color:var(--muted);line-height:1.35;display:block}
 .farr{align-self:center;font-style:normal;color:var(--caramel);font-weight:700;font-size:22px}
 @media (max-width:700px){.farr{display:none}.fstep{flex-basis:calc(50% - 8px)}}
+.team{margin-top:36px;padding-top:22px;border-top:2px solid var(--line)}
+.team ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px}
+.team li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-weight:600;background:var(--soft);border-radius:10px;padding:10px 14px}
+.team .mat{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 /* Quellen */
 ol.src{padding-left:28px;columns:2;column-gap:40px;font-size:14.5px}
 ol.src li{break-inside:avoid;margin-bottom:10px;overflow-wrap:anywhere;padding:2px 6px;border-radius:6px}
@@ -308,7 +312,6 @@ footer{padding:26px max(5vw,16px);font-size:14px;background:var(--cocoa);color:#
     </div>
     <div class="mmpanel card" aria-live="polite"><h3 id="mmT"></h3><ul id="mmL"></ul></div>
   </div>
-  <p class="closing"><span class="zf">Zwischenfazit</span>Nescafé Gold ist im gehobenen Instant-Segment positioniert: Ein hochwertig gestaltetes Produkt wird über fast alle Kanäle in passender Packung verkauft – das bringt maximale Reichweite, Risikostreuung und zielgruppengerechte Verpackung. Beim Preis folgt Nestlé eher dem Markt, statt einen Preiskampf zu führen.</p>
 
 </div></section>
 
@@ -336,7 +339,6 @@ footer{padding:26px max(5vw,16px);font-size:14px;background:var(--cocoa);color:#
     </div>
     <div class="card" aria-live="polite"><span class="verdict-tag" id="poTag"></span><h3 id="poT" style="font-size:28px;margin:10px 0"></h3><p id="poD"></p></div>
   </div>
-  <p class="closing"><span class="zf">Zwischenfazit</span>Nestlé behauptet seine Position nicht über den Preis, sondern über Marken mit Preissetzungsmacht, und konzentriert sich auf die Kategorien, in denen diese Macht am größten ist.</p>
 </div></section>
 
 <!-- ORGANISATION -->
@@ -367,7 +369,6 @@ footer{padding:26px max(5vw,16px);font-size:14px;background:var(--cocoa);color:#
       <div class="kpi" style="grid-column:1/-1"><b>–16.000</b><span>Stellen in zwei Jahren geplant: 12.000 Büro, 4.000 Produktion<a class="r" data-s="justfood"></a></span></div>
     </div>
   </div>
-  <p class="closing"><span class="zf">Zwischenfazit</span>Nestlé steuert über eine Kombination aus geografischen Zonen und global geführten Geschäften. Unter dem neuen CEO wird der Konzern um vier Geschäfte neu geordnet und verschlankt: 16.000 Stellen sollen in zwei Jahren wegfallen, vor allem in der Verwaltung.</p>
 </div></section>
 
 <!-- FINANZEN -->
@@ -474,6 +475,11 @@ footer{padding:26px max(5vw,16px);font-size:14px;background:var(--cocoa);color:#
   <h2>Quellenverzeichnis</h2>
   <p class="muted">Die hochgestellten Ziffern auf der Seite führen zum jeweiligen Eintrag.</p>
   <ol class="src" id="src" style="margin-top:18px"></ol>
+  <div class="team">
+    <h3>Gruppe</h3>
+    <ul><li><span>Laetitia Mysliwietz</span><span class="mat">11668462</span></li><li><span>Suranur Imrek</span><span class="mat">11645069</span></li><li><span>Lotta Kellermann</span><span class="mat">11655327</span></li><li><span>Carolin Keienburg</span><span class="mat">11656535</span></li><li><span>Amelie Keienburg</span><span class="mat">11656522</span></li></ul>
+    <p class="muted" style="margin:10px 0 0;font-size:14px">Name · Matrikelnummer</p>
+  </div>
 </div></section>
 
 </main>
@@ -727,7 +733,7 @@ function goPage(i){
 function fitPage(){
   const c=PAGES[pi]; c.style.zoom=1;
   const avail=innerHeight-60, h=c.scrollHeight;
-  if(h>avail) c.style.zoom=Math.max(.68,avail/h);
+  if(h>avail) c.style.zoom=Math.max(c.id==='quellen'?.5:.68,avail/h);
 }
 addEventListener('resize',()=>{ if(present) fitPage(); });
 function startPres(){ present=true; document.body.classList.add('present'); goPage(0);
